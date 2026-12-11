@@ -1,6 +1,6 @@
 # Head-to-head: result
 
-Run on 11 December 2026 (job 3786494, Gemma-2-2B) against the [pre-registration](PREREG.md). Numbers are from the job's log; the detailed results file has not been checked yet.
+Run on 11 December 2026 (job 3786494, Gemma-2-2B) against the [pre-registration](PREREG.md). Numbers are from the job's log.
 
 **Result: we did not beat the rival detectors. All four tests failed. The best detector was the simplest one: the model's own confidence.**
 
@@ -27,7 +27,22 @@ The wrong answers are the same 408 in both columns. Only the right answers diffe
 - **The winner swaps.** Detectors that read the model's inside come first in their version, and confidence comes first in the fair one.
 - **One signal turns around.** Normally, an answer that depends more on the subject is more likely to be right. In their version it is more likely to be wrong, because only wrong answers were picked for depending on it.
 
-**This was not a planned test.** Test 2, which was, failed. The gap has no interval yet, and the right answers below the line may simply be harder for confidence. It needs a check on their own model and questions before anyone relies on it.
+**This was not a planned test.** Test 2, which was, failed.
+
+## Checked afterwards: the swap is real here, but our reason for it was wrong
+
+Last token's state (layer 14) minus confidence:
+
+| Fair version | Their version | Change |
+|---|---|---|
+| -0.076 [-0.120, -0.033] | +0.069 [0.027, 0.116] | **+0.144** [0.097, 0.198] |
+
+- **It is mostly not the shortcut.** We thought detectors were learning the selection rule. But the layer-14 detector trained their way barely separates right answers below the line from right answers above it (0.617), which it would do well if it had mainly learned the rule.
+- **It is confidence being set up to lose.** Picking mistakes that depend on the subject mostly picks confident ones: -1.40 on average, against -2.61 for other mistakes. They are then compared with right answers that include unsure ones (-1.54).
+- **So their version asks something reasonable:** can you catch *confident* mistakes among *all* right answers? Reading the inside does that better than confidence.
+- **It rests mostly on birth cities** (+0.200 in their version). Capitals show no swap, and the other two kinds have only 28 and 21 hard mistakes.
+
+**There is also something beyond confidence inside.** Among answers the model is about equally sure of, the layer-14 detector scores 0.670 [0.637, 0.704] on all mistakes, where confidence itself scores 0.565. Fame may explain part of it: page views alone score 0.620.
 
 ## Limits
 
