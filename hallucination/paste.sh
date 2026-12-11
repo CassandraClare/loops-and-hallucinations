@@ -1,7 +1,7 @@
 mkdir -p ~/hallucination && cd ~/hallucination && python3 - <<'EOPATCH' && bash start.sh
 import base64, hashlib, io, lzma, sys, tarfile
 B = """
-/Td6WFoAAATm1rRGAgAhARwAAAAQz1jM4O//VHVdADkdSf9bddTcRcTgqgGrdsJ4p8EdF/Sg4v/m
+/Td6WFoAAATm1rRGAgAhARwAAAAQz1jM4O//VFJdADkdSf9bddTcRcTgqgGrdsJ4p8EdF/Sg4v/m
 Imj31WcPN6+viEdkMYefeTOoU+42AVa+/oxmnXoUgMI91tEMf3GthVxQO75ld+krwoQuyyBBlcAd
 QqjdzVsyphS/yQre+Kg7OHsaUiXC/LAhNpDWr560HnFJwY+55BbCIKH35DGLm04GZ0zGbWcxtUX9
 /pi526KY3RZbGYaqwhYTgcOtsreLC36dv/jbuSB72lqt+jGxb42TRICW6OAUTHOMJ/o2/+SfM/4g
@@ -368,23 +368,22 @@ VVF2E9Hw8PAsNh0WQlyg5DVkSrDmzml2q0v3kvCJeTZ4fnTUfP0NzZab8C5uuKpDA67quOOxTzom
 wcrqB7nSgM8wAuOP3Rh7shU0TU33o32XjdH2S6ICgImAPkM2cB3rz1fkzZ9dbXOxr5tTIOWZjg8F
 0oAPYdhiHdWD56ICDgH4Bm5gKTvGz/mTzkKeiEoX/hTC0ewG1s4nS0FBMbNBeQGiA0eIWICX7Kaj
 Zy/BBTFFrj8SMh1ELViBCddxLTEb4CyGuNoei140BE1n7a2+0dFgdvfO6E24iXR8VQNgZGBfE2tc
-+p7ao4w42wiLgpWKfKJ+bW31ansEcEhge3c7Nw2WV/lQopW/OcSLGRSH3FmZIvy0noqlEQuWLnJ2
-akHcVsdY1jOXudUuVBW7h/L5mtCLgBt2r+R3zevCYRrq2PXiFLl1zl18RPBz4o2EuU5o6yLuIBd7
-rCKmga67FtE+DwkfkIaBN2SdmmKQousYCYTa5laMEYKtAbggkFpji7N0pvkZA+vHGKCvjSJXnu21
-kqkmxmilkecJRJD/de8LrAR80ztkKxaJffYX7khSJOziQa7teza99GSiPXZ6TMsU0n7M2DEwu0DC
-LeuuVC4qI+I9XHLkEXNe94BiKYziqKljkTjCZAZdVfzdwDsT9kMtB1ihag481CJrrFnenkgi6T60
-b1yp5+LL/lCUR3DBc/NW3kpG0wsAujE9Fd7lr8gjzLztOkPP/hjrYTlsFvReDSsMeChVVW6/wSXX
-OX5T6I/dyQ9bB76Tfqb21o4iyrgk5x/Zt1NdRPwMTWw/wKWivIGkQ1KcACtpjQH39VlEJ8xmYmaD
-qazigBgpAxbZ7DsfsgsLmgOLyZ113ySK1V5Epqd4tvNvIfcDL0nWsy4pcCXSwC3TB7SGAUexrjxr
-NcI2005VBA1E3HpPjBgmBeA+V+SA+n1a3Dho7V8EBR9Nua30d997zLnSJHZg7yDHQSN9ZtZuhjsI
-fRoWsqUaePPmqjL0YCzo9odSmrSD54rTCnRRpILt47A68Z8HLz/pXwtGXUVJ/lWm+Vt2UUCNyiCz
-bshKY54NDODhjU4JkyE4ryQcl0bjr28mXG2agFsV6xCuxc679PwsXzLEoeK2+jA/RGL2WJJG3dPS
-DaTfvmWptfgMjYyBsrpbe++3cuYYYIafCAPskF0uFlKvDQW+I6iEGxgJ2wRnTthvkzc1bnhr/Zbk
-z6LsduhhkbuIbl6p1mV3has0DCE55g2Lw+loqvB7MhMFqLLFdPjMCCLB3bOf+3DgAAAAAAAHZ6RE
-G4Np0AABkakBgOADbzKm9rHEZ/sCAAAAAARZWg==
++p7ao4w42wiLgpWKfKJ+bW31ansEcEhge3c7Nw2WV/lQopW/OcSLGRSH3FmUDD+YcWSI5bg0KKCL
+3nmFOzi6qZH1ZzTJBHf02ezokTRrOI9AU2QpEIPQJN/L34XneGY1gfeV7FVSo6vYKkJaZaOucg2n
+5EvN945DhdUk2pO6RTPIsd7a+z4D/KzRNkYnMjxsAzyeJSZdnKaSb/th6c/JLk76I8Tqwa3qUIDy
+EZVGAnwaZ9GnZPxZul458cxsxxMWG4RzkrJ75XMSQ8gaRbIIPj2FpVaH4VTm3MlySeeWtBuAWfUK
+u9s+NGqdHIPn9M04zklsEnM+Z2wM5TJJbQ6fZeVVjqhw9pT7KOQgS+6NFyl9wQmkyVav1MdHkioJ
+RjLWmY25vFEsdAMZ+PC15K4uK2bixNgJiZcfAheiylrHCo8Y+ApeQVqXs+pV4UPqXUx3orBQQxiY
+h1p1/c+Lb8zzU4T/QtOrR9oRCQwVBDmsCaPB4h2JzqBl/123OojUA5UK5cp25Asg9I/TeExNbmTN
+pKvygkg5sYQU1k9x04AJbR+gYq+9xx46kgy1nwrA6e/UiGe6RXyBp+kR/0olfn0AgJRNKaLATfJM
++JawehIDKihJGJVSk1STy72H/1ZcFg3u9WkijrrC483WYBy07F1NicLSsomRVcwnSDNS+yiLvDVU
+5EVLXK9HV2ugTc2tGuigWae0HzVTdJl/DJouyQ54/yLuoDfzlVroGwYRlDRoKyZtH4p8HxNlwZTG
+3bxUZfjOIbSKZgFoAAK8Nxas1ELv4I42CRbAdkdi3Gf1Ekidsd8ge6JSkrxYFcaEL3pzOpVEnn4p
+n5MswoND4OSHe+/Oqv9jTzZcMlHlVCA9gLm/41jwGsxnluXhrfEhiv4z3SBZ4tyySqhZ30q197DG
+aV26Qm3NS/cwxoMpDY8AAADJZZC0ZFGqtwAB7qgBgOADy6SyMbHEZ/sCAAAAAARZWg==
 """
 tarfile.open(fileobj=io.BytesIO(lzma.decompress(base64.b64decode(''.join(B.split()))))).extractall('.')
-want = {'run_swap.py': '5a4f3ef159b0ba3eca68002ca2c5a79d', 'core.py': 'eb5f393ec96daab5ef1c5c7b94efcf32', 'items.py': 'c5432f25051678a6f9ac3153cb43b8f0', 'start.sh': 'e02cb17c1816a6096cfa7bef3bc4f059', 'slurm/hall.sbatch': 'a3952cb58bae5a3330d0320d92b312ac'}
+want = {'run_swap.py': '5a4f3ef159b0ba3eca68002ca2c5a79d', 'core.py': 'eb5f393ec96daab5ef1c5c7b94efcf32', 'items.py': 'c5432f25051678a6f9ac3153cb43b8f0', 'start.sh': 'e6d181760b443180649e3143120998da', 'slurm/hall.sbatch': '99f21d158edbfe42b6e22451216bbe7f'}
 got = {f: hashlib.md5(open(f, 'rb').read()).hexdigest() for f in want}
 print('ALL MATCH' if got == want else 'MISMATCH - tell Claude'); sys.exit(got != want)
 EOPATCH

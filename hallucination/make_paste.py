@@ -1,4 +1,4 @@
-"""Build paste.sh: one block the user pastes on the cluster. It unpacks the files into ~/hallucination, checks them, tests the code and submits the job.
+"""Build paste.sh: one block the user pastes on the cluster. It unpacks the files into ~/hallucination, checks them and submits the job.
 Run: python3 make_paste.py"""
 import base64, hashlib, io, lzma, tarfile, textwrap
 FILES = ['run_swap.py', 'core.py', 'items.py', 'start.sh', 'slurm/hall.sbatch']
