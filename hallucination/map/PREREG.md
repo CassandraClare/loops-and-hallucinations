@@ -66,4 +66,9 @@ AUROC within each kind, averaged over kinds. "At the same confidence" counts onl
 
 ## 7. Changes
 
-None yet.
+All before any run on the real model:
+
+- **The subject's share of a graph** is the share of its end points (word embeddings and unexplained parts) that sit on the subject's tokens.
+- **Directions come in two forms:** the plain average difference, and the same scaled by how much each number normally varies. Every measure competes to be the chosen part.
+- **Features and other unfitted measures** use the whole learning half to pick the measure and which way round it goes. Features must fire on at least 5% of the learning answers, and the 400 with the largest differences are tested.
+- The [baselines job](https://github.com/CassandraClare/loops-and-hallucinations/blob/study-b/beat/hallucination/beat/PREREG.md) printed its results on the old questions before this job ran. They did not change this plan.
