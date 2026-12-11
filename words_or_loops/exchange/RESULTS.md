@@ -2,9 +2,11 @@
 
 11 December 2026. Ouro-1.4B, 300 new questions per cell, rules fixed in [PREREG.md](PREREG.md). Chance is 25%.
 
+**Update, same day:** the [checks](../controls/RESULTS.md) show that blind trust is partly our doing. When warned, the model often corrects a wrong step on two-step questions.
+
 **In short:**
 - One right written step saves about a loop.
-- A wrong written step is followed almost as often as a right one, and **more often with each loop**. Looping does not fix the mistake.
+- A wrong written step is followed almost as often as a right one, and **more often with each loop**. Here, looping does not fix the mistake.
 
 All six predictions held, but two leaned on pilots (see "Be careful").
 
@@ -66,4 +68,4 @@ All six predictions held, but two leaned on pilots (see "Be careful").
 - **A right step repeats a fact near the question**, so part of its help may be the repeating.
 - **We wrote the wrong step.** The model may treat its own mistakes differently.
 
-The middle three are tested next, in [controls](../controls/PREREG.md).
+The third, fourth and fifth are tested in the [checks](../controls/RESULTS.md).
