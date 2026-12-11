@@ -45,3 +45,5 @@ Right steps: at least 99% right after loop 2 and 100% after loops 3 and 4, in al
 - Box first also puts the box a word or two **further from the end**. Distance and order are not separated here.
 - The facts are always name first, so this may be "same order as the facts" rather than "name first". The [wording test](../wording/RESULTS.md) suggests not, but only with one wording.
 - **We still do not know whether this is about looping.** That needs an ordinary model.
+
+**Update, same day:** run to eight loops, the undoing [peaks at loop 5 and fades slowly](RESULTS_extra.md).
