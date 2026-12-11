@@ -14,4 +14,4 @@
 | `start.sh`, `slurm/hall.sbatch` | Checks, then the cluster job |
 | `make_paste.py` | Packs the files into `paste.sh`, which a person pastes on the cluster |
 
-**Status:** nothing has been run on a model yet.
+**Status:** first run done, see [RESULTS.md](RESULTS.md).
