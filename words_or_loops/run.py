@@ -43,6 +43,7 @@ def donors(its, pool, kind):
     """The donor prompts, and the originals they are compared with in the backup."""
     base = [I.filler(it['scene'], it) for it in its]
     if kind == 'twin': return [I.filler(it['twin_scene'], it) for it in its], base
+    if kind == 'aligned': return [I.filler(I.trade(it['scene'], it['facts'], it['loops'], it['twin_colour']), it) for it in its], base
     if kind == 'samebox': return [I.filler(it['same_scene'], it) for it in its], base
     res = []                # shuffled: an unrelated question's twin whose box is not this twin's box
     for it in its:
@@ -108,9 +109,9 @@ def confirm():
     s, rec = data('C'), []
     for b in batches(s):
         r = base_ok(b); fx = [I.filler(it['scene'], it) for it in b]; S = [site()]
-        runs = dict(twin=swapped(fx, b, s, S), shuffled=swapped(fx, b, s, S, 'shuffled'), samebox=swapped(fx, b, s, S, 'samebox'), question=swapped(fx, b, s, S, where='question'))
+        runs = dict(twin=swapped(fx, b, s, S), shuffled=swapped(fx, b, s, S, 'shuffled'), samebox=swapped(fx, b, s, S, 'samebox'), question=swapped(fx, b, s, S, where='question'), aligned=swapped(fx, b, s, S, 'aligned'))
         for j in range(len(b)): r[j].update({k: v[args.site][j] for k, v in runs.items()})
-        rec += r
+        rec += r; print(len(rec), f'{time.time()-t0:.0f}s', flush=True)
     save('confirm', rec)
 
 
@@ -119,7 +120,8 @@ def step3():
     for b in batches(s):
         r = base_ok(b); S = [site()]
         T = dict(filler=[I.filler(it['scene'], it) for it in b], right=[I.written(it['scene'], it, it['facts']) for it in b],
-                 edited=[I.written(it['scene'], it, it['words']) for it in b], same=[I.written(it['scene'], it, it['loops']) for it in b])
+                 edited=[I.written(it['scene'], it, it['words']) for it in b], same=[I.written(it['scene'], it, it['loops']) for it in b],
+                 wordscene=[I.filler(I.trade(it['scene'], it['facts'], it['words']), it) for it in b])
         arms = {}
         for k, v in T.items():
             f = m.run(ids(v))[0]; arms['plain_' + k] = choose(f[..., CIDS], b); top = f[3].argmax(-1)

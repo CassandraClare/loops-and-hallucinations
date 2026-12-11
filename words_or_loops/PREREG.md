@@ -207,3 +207,12 @@ All steps now use blank lines. The smoke test used the first 50 scenes of Set A 
 7. *A likely reason, and a flaw in my design.* The filler sentence says the person's name again ("Mary has a box. The color in Mary's box is"). The model can then redo the whole lookup after the place we swapped. Untested.
 8. *The backup, exactly.* At the last token of the prompt ("is"), add (twin minus original) of one layer's output, in one loop, 8 layers x 4 loops, Set B, then one site on Set C. The difference always comes from the filler prompts, so it cannot contain edited words. The shuffled control adds another question's own twin-minus-original. Marks unchanged. The last layer of the last loop is a built-in check: it must give the twin's own colour.
 9. *Guesses for the backup, before running.* At least 35%: 40% sure. At least 50%: 25% sure. Best place in layers 9 to 18: 60% sure.
+
+**11 December 2026, after choosing the backup's place on Set B and before touching Set C:**
+
+10. *Place chosen:* layer 15, loop 4, last token. "Loops" share on Set B: 44.1% (facts 11.7, words 12.3, **spare 31.8**, twin 0.0). The built-in check gave the twin's colour 100% of the time, as it must. If Set C agrees, step 3 is a "weak swap" test and makes no strong claim.
+11. *Not really "the loops".* Changes in loops 1 to 3 do almost nothing (facts stay at 90% or more). So the last position looks the bridge up again in the last loop. Whatever step 3 finds is about **hidden state inside the final loop**, not something carried from loop to loop.
+12. *Line position.* "Spare" is high because the twin's answer sits on the spare box's line. So the state seems to hold partly *which line* as well as *which box*. New, exploratory control: the **aligned twin**, where the twin's answer stays on the same line as in the original, so both agree. Guess: "loops" share at least 65%, 70% sure.
+13. *A bias in arm 6.* Adding (twin minus original) removes the facts' box from the state, but not the edited words' box. That favours the words. New, exploratory arms 8 and 9: a filler question whose **facts** give the edited box, without and with the same swap. If arm 9 looks like arm 6, the words won only because of how we add, not because they are written. Guess: arm 6 gives the "words" answer at least 10 points more than arm 9, 50% sure.
+
+The marks, the main measure and the verdict rule are unchanged.

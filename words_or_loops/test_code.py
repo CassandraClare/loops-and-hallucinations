@@ -11,6 +11,9 @@ def test_items():
             f, h, w, o = it['facts'], it['loops'], it['words'], it['spare']; assert sorted((f, h, w, o)) == list('ABCD')
             assert len(set(it['colour'].values()) | set(it['twin_colour'].values())) == 8
             assert f"{it['who']} has box {f}." in it['scene'] and f"{it['who']} has box {h}." in it['twin_scene'] and f"{it['who']} has box {f}." in it['same_scene']
+            al = I.trade(it['scene'], f, h, it['twin_colour']).split('\n'); ws = I.trade(it['scene'], f, w).split('\n'); orig = it['scene'].split('\n')
+            assert al[6:] == it['twin_scene'].split('\n')[6:] and sorted(al) == sorted(it['twin_scene'].split('\n')) and [l[:5] for l in al[2:6]] == [l[:5] for l in orig[2:6]]
+            assert ws[:6] == orig[:6] and f"{it['who']} has box {w}." in ws and sum(x != y for x, y in zip(ws, orig)) == 2
             a, b, c = (it[k].split('\n') for k in ('scene', 'twin_scene', 'same_scene')); assert len(a) == len(b) == len(c) == 10
             line = [l.startswith(f'Box {o} ') for l in a].index(True)
             assert b[line].startswith(f'Box {h} ') and c[line].startswith(f'Box {f} ')          # twin's answer sits on the spare line

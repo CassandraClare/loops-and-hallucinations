@@ -37,14 +37,14 @@ if s:
 s = load('confirm' + B)
 if s:
     ok = [r for r in s if r['own_ok'] and r['twin_ok'] and r['letter_ok']]; print(f'STEP 2 confirm (Set C, kept {len(ok)} of {len(s)}; filler right {pct(mean([r["own_ok"] for r in s]))}, right letter {pct(mean([r["letter_ok"] for r in s]))})')
-    for k in ('own', 'twin', 'shuffled', 'samebox', 'question'): print(f'  {k:9s}', ' '.join(f'{w} {pct(share(ok, lambda r: r[k][3], w))}' for w in WHO), '| by loop, loops share:', ' '.join(pct(share(ok, lambda r: r[k][t], 'loops')) for t in range(4)))
+    for k in [k for k in ('own', 'twin', 'shuffled', 'samebox', 'question', 'aligned') if k in s[0]]: print(f'  {k:9s}', ' '.join(f'{w} {pct(share(ok, lambda r: r[k][3], w))}' for w in WHO), '| by loop, loops share:', ' '.join(pct(share(ok, lambda r: r[k][t], 'loops')) for t in range(4)))
     L, S = share(ok, lambda r: r['twin'][3], 'loops'), share(ok, lambda r: r['shuffled'][3], 'loops'); print('  loops share', show(ok, lambda x: share(x, lambda r: r['twin'][3], 'loops')))
     print('  STOP (too few)' if len(ok) < 300 else '  STOP' if L < .35 or S > .25 else '  GO, weak swap' if L < .5 else '  GO')
 
 s = load('step3' + B)
 if s:
     ok = [r for r in s if r['own_ok'] and r['twin_ok'] and r['letter_ok']]
-    ARMS = [('1 filler', 'plain_filler'), ('2 filler + swap', 'swap_filler'), ('3 right words', 'plain_right'), ('4 edited words', 'plain_edited'), ('5 right + swap', 'swap_right'), ('6 CLASH', 'swap_edited'), ('7 both same', 'swap_same')]
+    ARMS = [('1 filler', 'plain_filler'), ('2 filler + swap', 'swap_filler'), ('3 right words', 'plain_right'), ('4 edited words', 'plain_edited'), ('5 right + swap', 'swap_right'), ('6 CLASH', 'swap_edited'), ('7 both same', 'swap_same')] + ([('8 facts say it', 'plain_wordscene'), ('9 facts + swap', 'swap_wordscene')] if 'swap_wordscene' in s[0] else [])
     for title, rows in ((f'kept {len(ok)}', ok), (f'all {len(s)}', s)):
         print('STEP 3,', title)
         for n, k in ARMS: print(f'  {n:16s}', ' '.join(f'{w} {pct(share(rows, lambda r: r[k][3], w))}' for w in WHO), '| words share after loops 2-4:', ' '.join(pct(share(rows, lambda r: r[k][t], 'words')) for t in (1, 2, 3)))

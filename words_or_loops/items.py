@@ -34,6 +34,17 @@ def make_set(name):
     return out
 
 
+def trade(scene_text, a, b, colours=None):
+    """The same scene, line for line, after the holders of boxes a and b trade; optionally with new colours in the boxes."""
+    out = []
+    for line in scene_text.split('\n'):
+        w = line.split()
+        if line.startswith('Box ') and colours: line = f'Box {w[1]} contains {colours[w[1]]}.'
+        elif ' has box ' in line: x = w[3][0]; line = f'{w[0]} has box { {a: b, b: a}.get(x, x)}.'
+        out.append(line)
+    return '\n'.join(out)
+
+
 def question(scene_text, who):
     return f"{scene_text}\n\nQuestion: What color is in {who}'s box?\nAnswer:"
 def plain(scene_text, it):
