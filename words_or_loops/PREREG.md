@@ -1,6 +1,6 @@
 # Pre-registration: words or loops, small test
 
-**Status: DRAFT, 11 December 2026. Not approved.** Nothing has been downloaded or run. Once approved, changes go at the end with a date and a reason.
+**Status: FROZEN, 11 December 2026, before any run.** The user asked for the work to start after seeing the draft, so the three choices in section 10 follow its recommendations. Later changes go in section 11 with a date and a reason.
 
 ## 1. Question
 
@@ -134,7 +134,7 @@ Not part of this test. Needs its own plan.
 |---|---|
 | Own state put back | nothing changes |
 | Shuffled twin | "loops" share at most 25% |
-| Swap at an unrelated place (the first line, "Use only the facts...") | "loops" share at most 10% |
+| Swap at an unrelated place (the words "Question: What color is in", before the name) | "loops" share at most 10% |
 | Twin with the **same** box but other colours | still answers from the facts |
 | Filler words | in arms 1 and 2 |
 | One-step questions | in step 1 |
@@ -180,3 +180,11 @@ Under 35,000 short passes. I expect under 2 hours on one A6000, but have not mea
 1. **The held swap** (not in the handover). I recommend yes: Ouro tends to undo a one-loop swap.
 2. **The 35 to 50% middle zone** in step 2. I recommend yes: the 50% mark alone is close to the best the nearest paper reached.
 3. **"How much each side keeps"** as the main measure. I recommend yes, for fairness.
+
+## 11. Changes
+
+**11 December 2026, before any run:**
+1. *Unrelated-place control.* The draft used the prompt's first line. That line comes before anything that differs between a question and its twin, so swapping it could never change anything. It now uses the start of the question.
+2. *Step 1 scoring* uses the four colours in the question (chance 25%), like the closest paper, so the numbers can be compared. Steps 2 and 3 use all eight.
+3. *Where it runs.* On a Mac, at the model's own bf16 precision, with our own PyTorch version of Ouro (`ouro_lite.py`, from the authors' code at commit `574fa66`). Repeating the published step 1 numbers is the check that this version is right.
+4. *Token lengths checked.* Every filler and written prompt is 82 tokens, as required.
