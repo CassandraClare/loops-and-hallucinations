@@ -9,4 +9,4 @@ When a model gets a person's birth country wrong, is it guessing from how the na
 | `run.py` | The test on Gemma-2-2B; `--selftest` checks the code on a tiny random model |
 | `start.sh`, `slurm/names.sbatch`, `make_paste.py`, `paste.sh` | The cluster job, and the block a person pastes to start it |
 
-**Status:** not run yet.
+**Status:** first run undecided, see [RESULTS.md](RESULTS.md).
