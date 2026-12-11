@@ -1,0 +1,11 @@
+data/
+hf/
+.env/
+.venv/
+__pycache__/
+*.pt
+*.safetensors
+*.ckpt
+*.npz
+*.out
+.DS_Store
