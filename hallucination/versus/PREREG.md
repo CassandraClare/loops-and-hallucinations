@@ -65,4 +65,8 @@ The best rival is the one that scores highest on the test itself, which is stric
 
 ## 8. Changes
 
-None yet.
+All before any run on the real model:
+
+- **The shortcut showed up in a dry run.** With a random stand-in model and coin-flip marks (739 answers), where there is nothing to learn, their version scored 0.71 for the change alone and 0.64 for the best detectors trained on the model's inside. The fair version and all answers together stayed near 0.5, as they should (0.38-0.59). So the recipe *can* reward a detector that knows nothing. Test 2 asks whether it does so in a real model.
+- Sampled answers are cut at 8 tokens. They agree if they start with the same two words (one word for cities).
+- The comparison is our copy of their recipe: hiding the subject from all later tokens at every layer, at the prompt's last token.
