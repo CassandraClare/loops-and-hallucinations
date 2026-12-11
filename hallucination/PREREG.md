@@ -15,7 +15,7 @@ And is the answer the same for different kinds of fact?
 
 ## 2. Items
 
-- About 600 facts of 10 kinds, 6 wordings each (`items.py`). All facts are written from memory by Claude, and leave out cases with more than one fair answer.
+- 885 facts of 10 kinds, 6 wordings each (`items.py`). All facts are written from memory by Claude, and leave out cases with more than one fair answer.
 - **Choosing half:** capital, university city, author, composer, element.
 - **Testing half:** US state capital, birth city, country of a city, film director, painter.
 - The split was fixed by hand before any run, so each half has both places and people.
@@ -57,7 +57,7 @@ We copy a donor's state at the last token, after layer L, into the wrong run. Th
 | Verdict | Rule |
 |---|---|
 | **Wrong question** | effect at least 15 points, and its interval is above 0 |
-| **Wrong lookup** | effect's interval is entirely below 15, and the same-fact donor fixes at least 30% at that layer |
+| **Wrong lookup** | the effect's interval is below 15 at every layer (changed, see section 9) |
 | **Unclear** | anything else |
 
 We **go on** with the project if Test 2 gives either of the first two verdicts.
@@ -96,4 +96,8 @@ We **go on** with the project if Test 2 gives either of the first two verdicts.
 
 ## 9. Changes
 
-None yet.
+All before any run:
+
+- **11 Dec, "wrong lookup" rule.** It used to ask for an interval below 15 at the chosen layer, with the same-fact donor fixing at least 30% there. If the effect is zero everywhere, the chosen layer is arbitrary, so that rule could not be judged. It now asks for a small effect at *every* layer, which is stricter. A test with made-up results found this.
+- **11 Dec, what "wrong lookup" can claim.** We only change the last token. A question damaged somewhere else, such as at the words "capital of", would also look like a wrong lookup. We will say so if that is the verdict.
+- **11 Dec, number of facts.** 885, not about 600.
