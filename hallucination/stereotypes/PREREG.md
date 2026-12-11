@@ -20,7 +20,7 @@ This was a small search (three web searches, three arXiv searches, and keyword l
 
 ## 3. Items
 
-- **Real people:** about 300 names in 11 name styles (German, French, Italian, Spanish, Portuguese, Dutch, English, Indian, Chinese, Arabic, Slavic), with their birth country. Left out: people who became famous in another country, because the model could then answer from their career instead of their name.
+- **Real people:** 506 names in 11 name styles (German, French, Italian, Spanish, Portuguese, Dutch, English, Indian, Chinese, Arabic, Slavic), with their birth country. Left out: people who became famous in another country, because the model could then answer from their career instead of their name.
 - **Invented twins:** 12 made-up names per style.
 - **6 wordings** each. People are split at random within each style into a choosing half and a testing half.
 - The US and UK count as one answer, because both can start with "United". All facts and names are written from memory by Claude.
@@ -73,4 +73,7 @@ We **go on** if Test 1 passes. Test 3 decides whether it is also a fix.
 
 ## 8. Changes
 
-None yet.
+Before any run:
+
+- **11 Dec, number of people.** 506, not about 300. Eight names were dropped because the person became famous abroad, or because the name does not fit its style.
+- **11 Dec, a limit of the country list.** Some countries are spotted by a common first word ("New" for New Zealand, "South" for South Africa), which could also begin another place.
