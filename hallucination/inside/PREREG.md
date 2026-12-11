@@ -69,4 +69,7 @@ If A fails, the "wrong question" story is over, but B can still hold: an answer 
 
 ## 7. Changes
 
-None yet.
+All before any run:
+
+- An answer is scored only if its own wording has a question vector and at least two other wordings do.
+- The job stops if more than 5% of the 200 pairs do not behave as in the repeat test, since it then measures something else.
