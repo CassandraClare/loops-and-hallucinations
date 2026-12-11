@@ -50,4 +50,9 @@ Probes are trained on the old questions only, so on the sealed set they must wor
 
 ## 7. Changes
 
-None yet.
+After the results on the old questions (job 3786505), and **before opening the sealed ones**:
+
+- **The final detector is "mix: everything"** ([final.py](final.py)): a logistic regression on 23 signals, trained on all old questions, with every kind counting the same and penalty 0.01. It scored highest on the old questions (0.911), including on kinds left out of training (0.912). We compared nine mixes, two weightings and two penalties.
+- **A second, harder test:** it must also beat the "mix of known signals", trained the same way, with an interval above 0. Nearly all of the gain on the old questions came from mixing signals at all (0.901 for the known ones), so beating single baselines says little about *our* signals.
+- **Standardising uses the sealed answers, not their marks:** each signal is rescaled within its kind. In real use, that needs a batch of questions of the same kind.
+- **New predictions:** the main test is won, 75% (was 30%). The second test passes, 35%. In a rehearsal on the old questions, training on half, the first passed (+0.036) and the second failed (+0.006 [-0.007, 0.019]).
