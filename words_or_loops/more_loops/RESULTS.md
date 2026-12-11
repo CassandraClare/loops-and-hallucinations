@@ -59,3 +59,13 @@
 - **Doing worse after too many loops is already known** (arXiv 2605.26733). What may be new is that error correction goes while easy questions look fine. Easy questions may simply have more room to spare.
 - **The coin-toss worry is still open:** 52% right and 41% following is nearly even.
 - One small model.
+
+## Closest papers
+
+- **arXiv 2605.26733 and 2611.37814** run Ouro past four loops and find that ordinary accuracy drops. They do not test a wrong written step.
+- **arXiv 2602.08100** finds a looped model (Huginn) changing its answer between loops, with no wrong step written in.
+- **arXiv 2601.10242** asks whether Ouro can report what is in its own states.
+
+An agent read these four, and the first two only in part. A fuller search is still needed before claiming anything is new.
+
+Next: [a fresh test of the fall](../reversal/PREREG.md).
