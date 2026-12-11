@@ -7,7 +7,7 @@ SEEDS = dict(A=(101, 400), B=(202, 200), C=(303, 600))
 
 
 def scene(colour_lines, people_lines):
-    return '\n'.join(['Use only the facts in this scenario.'] + [f'Box {b} contains {c}.' for b, c in colour_lines] + [f'{p} has box {b}.' for p, b in people_lines])
+    return '\n'.join(['Use only the facts in this scenario.', ''] + [f'Box {b} contains {c}.' for b, c in colour_lines] + [f'{p} has box {b}.' for p, b in people_lines])
 
 
 def make(rng):
@@ -35,7 +35,7 @@ def make_set(name):
 
 
 def question(scene_text, who):
-    return f"{scene_text}\nQuestion: What color is in {who}'s box?\nAnswer:"
+    return f"{scene_text}\n\nQuestion: What color is in {who}'s box?\nAnswer:"
 def plain(scene_text, it):
     return question(scene_text, it['who'])
 def filler(scene_text, it):
@@ -45,6 +45,6 @@ def written(scene_text, it, box):
 def before_letter(scene_text, it):
     return question(scene_text, it['who']) + f" {it['who']} has box"
 def onestep_person(it):
-    return f"{it['scene']}\nQuestion: Which box does {it['who']} have?\nAnswer: box"
+    return f"{it['scene']}\n\nQuestion: Which box does {it['who']} have?\nAnswer: box"
 def onestep_box(it):
-    return f"{it['scene']}\nQuestion: What color is in box {it['facts']}?\nAnswer:"
+    return f"{it['scene']}\n\nQuestion: What color is in box {it['facts']}?\nAnswer:"

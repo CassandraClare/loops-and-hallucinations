@@ -11,11 +11,11 @@ def test_items():
             f, h, w, o = it['facts'], it['loops'], it['words'], it['spare']; assert sorted((f, h, w, o)) == list('ABCD')
             assert len(set(it['colour'].values()) | set(it['twin_colour'].values())) == 8
             assert f"{it['who']} has box {f}." in it['scene'] and f"{it['who']} has box {h}." in it['twin_scene'] and f"{it['who']} has box {f}." in it['same_scene']
-            a, b, c = (it[k].split('\n') for k in ('scene', 'twin_scene', 'same_scene')); assert len(a) == len(b) == len(c) == 9
+            a, b, c = (it[k].split('\n') for k in ('scene', 'twin_scene', 'same_scene')); assert len(a) == len(b) == len(c) == 10
             line = [l.startswith(f'Box {o} ') for l in a].index(True)
             assert b[line].startswith(f'Box {h} ') and c[line].startswith(f'Box {f} ')          # twin's answer sits on the spare line
-            assert [l.split()[0] for l in a[5:]] == [l.split()[0] for l in b[5:]]               # people in the same order
-            assert sum(x != y for x, y in zip(a[5:], b[5:])) == 2 and a[5:] == c[5:]
+            assert [l.split()[0] for l in a[6:]] == [l.split()[0] for l in b[6:]]               # people in the same order
+            assert sum(x != y for x, y in zip(a[6:], b[6:])) == 2 and a[6:] == c[6:]
     assert not {it['scene'] for it in I.make_set('B')} & {it['scene'] for it in I.make_set('C')}
 
 

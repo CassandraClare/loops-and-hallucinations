@@ -188,3 +188,15 @@ Under 35,000 short passes. I expect under 2 hours on one A6000, but have not mea
 2. *Step 1 scoring* uses the four colours in the question (chance 25%), like the closest paper, so the numbers can be compared. Steps 2 and 3 use all eight.
 3. *Where it runs.* On a Mac, at the model's own bf16 precision, with our own PyTorch version of Ouro (`ouro_lite.py`, from the authors' code at commit `574fa66`). Repeating the published step 1 numbers is the check that this version is right.
 4. *Token lengths checked.* Every filler and written prompt is 82 tokens, as required.
+
+**11 December 2026, before any run of steps 1 to 3 on full sets:**
+
+5. *Blank lines.* A 50-question smoke test of step 1 failed its mark: after loop 1 our model was at chance even on one-step box questions, where the paper reports about 98%. The cause was the prompt, not our code. The paper's code puts a blank line after the first sentence and another before "Question:", and its printed example leaves them out. On 200 fresh questions (`replicate.py`):
+
+| Right after loop 1 / loop 3 | Two-step | One-step, person | One-step, box |
+|---|---|---|---|
+| Published | 58.3 / 93.8 | 95.5 to 99.5 | 95.5 to 99.5 |
+| Ours, with blank lines | 62.0 / 96.5 | 96.5 / 100.0 | 98.5 / 99.5 |
+| Ours, without | 27.5 / 82.5 | 96.0 / 100.0 | 29.0 / 95.5 |
+
+All steps now use blank lines. The smoke test used the first 50 scenes of Set A in the old format. **A caution this raises:** without blank lines the loops help one-step box questions just as much, so "loops help two-step questions in particular" depends on the prompt's layout.
