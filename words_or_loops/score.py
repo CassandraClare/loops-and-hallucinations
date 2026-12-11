@@ -1,6 +1,7 @@
 """Scores the words-or-loops test by the rules fixed in PREREG.md. Standard library only. Usage: python score.py DIR"""
 import json, os, random, sys
-D = sys.argv[1]; load = lambda n: json.load(open(f'{D}/{n}.json')) if os.path.exists(f'{D}/{n}.json') else None
+D = sys.argv[1]; B = sys.argv[2] if len(sys.argv) > 2 else ''  # 'b' scores the backup
+load = lambda n: json.load(open(f'{D}/{n}.json')) if os.path.exists(f'{D}/{n}.json') else None
 WHO = ('facts', 'loops', 'words', 'spare', 'twin'); pct = lambda x: f'{100*x:.1f}'
 
 
@@ -25,22 +26,22 @@ if s:
     ci = boot(s, g); print('  gain loop 1 to 3:', show(s, g), '| minus the larger one-step gain:', show(s, extra))
     print('  GO' if g(s) >= .10 and ci[0] > 0 and extra(s) >= .10 else '  STOP')
 
-s = load('step2')
+s = load('step2' + B)
 if s:
     ok = [r for r in s if r['own_ok'] and r['twin_ok'] and r['letter_ok']]; print(f'STEP 2 choice (Set B, kept {len(ok)} of {len(s)})')
     t = {k: share(ok, lambda r: r['swap'][k], 'loops') for k in ok[0]['swap']}; best = sorted(t, key=t.get, reverse=True)
     for k in best[:8]: print(f'  layer {int(k.split(",")[0])+1}, loops {int(k.split(",")[1])+1}-{int(k.split(",")[2])+1}:', ' '.join(f'{w} {pct(share(ok, lambda r: r["swap"][k], w))}' for w in WHO))
-    one, held = max(v for k, v in t.items() if k.split(',')[1] == k.split(',')[2]), max(v for k, v in t.items() if k.split(',')[1] != k.split(',')[2])
+    one, held = max(v for k, v in t.items() if k.split(',')[1] == k.split(',')[2]), max((v for k, v in t.items() if k.split(',')[1] != k.split(',')[2]), default=0)
     print(f'  best one-loop swap {pct(one)}, best held swap {pct(held)}'); print('  SITE', best[0])
 
-s = load('confirm')
+s = load('confirm' + B)
 if s:
     ok = [r for r in s if r['own_ok'] and r['twin_ok'] and r['letter_ok']]; print(f'STEP 2 confirm (Set C, kept {len(ok)} of {len(s)}; filler right {pct(mean([r["own_ok"] for r in s]))}, right letter {pct(mean([r["letter_ok"] for r in s]))})')
     for k in ('own', 'twin', 'shuffled', 'samebox', 'question'): print(f'  {k:9s}', ' '.join(f'{w} {pct(share(ok, lambda r: r[k][3], w))}' for w in WHO), '| by loop, loops share:', ' '.join(pct(share(ok, lambda r: r[k][t], 'loops')) for t in range(4)))
     L, S = share(ok, lambda r: r['twin'][3], 'loops'), share(ok, lambda r: r['shuffled'][3], 'loops'); print('  loops share', show(ok, lambda x: share(x, lambda r: r['twin'][3], 'loops')))
     print('  STOP (too few)' if len(ok) < 300 else '  STOP' if L < .35 or S > .25 else '  GO, weak swap' if L < .5 else '  GO')
 
-s = load('step3')
+s = load('step3' + B)
 if s:
     ok = [r for r in s if r['own_ok'] and r['twin_ok'] and r['letter_ok']]
     ARMS = [('1 filler', 'plain_filler'), ('2 filler + swap', 'swap_filler'), ('3 right words', 'plain_right'), ('4 edited words', 'plain_edited'), ('5 right + swap', 'swap_right'), ('6 CLASH', 'swap_edited'), ('7 both same', 'swap_same')]

@@ -200,3 +200,10 @@ Under 35,000 short passes. I expect under 2 hours on one A6000, but have not mea
 | Ours, without | 27.5 / 82.5 | 96.0 / 100.0 | 29.0 / 95.5 |
 
 All steps now use blank lines. The smoke test used the first 50 scenes of Set A in the old format. **A caution this raises:** without blank lines the loops help one-step box questions just as much, so "loops help two-step questions in particular" depends on the prompt's layout.
+
+**11 December 2026, after step 2 and before the backup:**
+
+6. *Step 2 missed.* On Set B (179 of 200 kept), the best of the 56 swaps (layer 12, held through all four loops) gave the "loops" answer 12.8% of the time. The mark was 50%, and 35% for the middle zone. Predictions 4 (45%) and 5 (65%) look **wrong**. Set C was not spent on confirming this: 12.8% is the best of 56 tries, so a fresh set would almost surely be lower.
+7. *A likely reason, and a flaw in my design.* The filler sentence says the person's name again ("Mary has a box. The color in Mary's box is"). The model can then redo the whole lookup after the place we swapped. Untested.
+8. *The backup, exactly.* At the last token of the prompt ("is"), add (twin minus original) of one layer's output, in one loop, 8 layers x 4 loops, Set B, then one site on Set C. The difference always comes from the filler prompts, so it cannot contain edited words. The shuffled control adds another question's own twin-minus-original. Marks unchanged. The last layer of the last loop is a built-in check: it must give the twin's own colour.
+9. *Guesses for the backup, before running.* At least 35%: 40% sure. At least 50%: 25% sure. Best place in layers 9 to 18: 60% sure.
