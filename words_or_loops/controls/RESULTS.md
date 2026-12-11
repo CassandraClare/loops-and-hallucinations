@@ -2,6 +2,8 @@
 
 11 December 2026. Ouro-1.4B, 300 new questions per cell, rules fixed in [PREREG.md](PREREG.md).
 
+**Update, same day:** the [repeat test](../reversal/RESULTS.md) found that this is *doubt*, not checking. Around loop 4 the model trusts written steps less, even right ones. Read "corrects" and "changes its mind" below with that in mind.
+
 **In short:**
 - Writing a step helps by more than repeating a fact, and longer questions really are harder.
 - **Blind trust was partly our doing.** Warned that a step may be wrong, the model often corrects it between loops 2 and 4 on two-step questions, but almost never on three-step ones.

@@ -2,6 +2,8 @@
 
 11 December 2026. Ouro-1.4B, 300 new questions per cell, rules fixed in [PREREG.md](PREREG.md).
 
+**Update, same day:** the [repeat test](../reversal/RESULTS.md) found that this is *doubt*, not checking. Around loop 4 the model trusts written steps less, even right ones. Read "corrects" and "changes its mind" below with that in mind.
+
 **In short:**
 - **The change of mind comes and goes.** On two-step questions with a wrong written step, right answers go from 5% (loop 2) to 52% (loop 4), then back to 7% (loop 8). The model was trained on four loops.
 - **Ordinary questions hide this.** Two-step questions with nothing written stay at 98% throughout.

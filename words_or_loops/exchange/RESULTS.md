@@ -2,7 +2,7 @@
 
 11 December 2026. Ouro-1.4B, 300 new questions per cell, rules fixed in [PREREG.md](PREREG.md). Chance is 25%.
 
-**Update, same day:** the [checks](../controls/RESULTS.md) show that blind trust is partly our doing. When warned, the model often corrects a wrong step on two-step questions.
+**Update, same day:** the [checks](../controls/RESULTS.md) show that blind trust is partly our doing. When warned, the model follows a wrong step much less often on two-step questions, though [later tests](../reversal/RESULTS.md) suggest that is doubt, not checking.
 
 **In short:**
 - One right written step saves about a loop.
