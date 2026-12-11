@@ -1,5 +1,5 @@
 """New, less famous facts for the repeat test, from PopQA (https://huggingface.co/datasets/akariasai/PopQA, test.tsv). See PREREG.md section 2."""
-import ast, csv, hashlib, random, re, unicodedata
+import ast, csv, hashlib, json, re, unicodedata
 import items   # the first run's facts, so that none is used twice
 SHA256 = '9a5227f41bff0e4c331d4a774d946b12f95307892b58f860a9606ef356e6089b'
 NW, MOST = 6, 600
@@ -29,6 +29,8 @@ def words(s):
 
 
 def load(path):
+    if path.endswith('.json'):   # the chosen facts, already picked out of PopQA by make_paste.py
+        return [dict(id=f'{k}:{s}', kind=k, type=KINDS[k][1], subject=s, gold=g, views=v) for k, s, g, v in json.load(open(path, encoding='utf8'))]
     data = open(path, 'rb').read(); assert hashlib.sha256(data).hexdigest() == SHA256, 'not the PopQA file we chose the questions from'
     rows = list(csv.DictReader(data.decode('utf8').splitlines(), delimiter='\t')); out = []
     places = {norm(c) for c in items.COUNTRIES}
