@@ -24,7 +24,7 @@ if __name__ == '__main__':
     from tokenizers import Tokenizer
     from ouro_lite import Ouro
     F, out = sys.argv[1], sys.argv[2]; N = int(sys.argv[3]) if len(sys.argv) > 3 else 200; seed = int(sys.argv[4]) if len(sys.argv) > 4 else 18121
-    dev = 'mps' if torch.backends.mps.is_available() else 'cpu'; m = Ouro(F, dev); m.n_loops = 4; T = 4
+    dev = 'cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu'; m = Ouro(F, dev); m.n_loops = 4; T = 4
     tok = Tokenizer.from_file(F + '/tokenizer.json'); t0 = time.time()
     cid = [tok.encode(' ' + c, add_special_tokens=False).ids for c in I.COLOURS]; assert all(len(x) == 1 for x in cid); cid = [x[0] for x in cid]
     r = random.Random(seed); sets = [[O.X.make(r) for _ in range(3)] for _ in range(N)]; res = json.load(open(out)) if os.path.exists(out) else {}
